@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Manage your expenses with a simple personal expense tracker." />
+  <title>Spendly — Expense Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main id="authView" class="auth-shell">
+    <section class="auth-art">
+      <div class="brand brand-light"><span class="brand-mark">s</span> spendly</div>
+      <div class="art-copy">
+        <span class="eyebrow">A LITTLE MORE CLARITY</span>
+        <h1>Your money,<br><em>in perspective.</em></h1>
+        <p>A calmer way to understand your spending, stay on top of expenses and make room for what matters.</p>
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-note"><span>✦</span><div><b>Small steps add up.</b><small>Build better money habits, one day at a time.</small></div></div>
+      </div>
+      <div class="auth-foot">PERSONAL FINANCE, MADE SIMPLE</div>
+    </section>
+    <section class="auth-panel">
+      <div class="auth-mobile-brand brand"><span class="brand-mark">s</span> spendly</div>
+      <div class="auth-box">
+        <div class="auth-heading">
+          <span class="eyebrow" id="authEyebrow">WELCOME BACK</span>
+          <h2 id="authTitle">Good to see you.</h2>
+          <p id="authSubtitle">Sign in to pick up where you left off.</p>
+        </div>
+        <form id="authForm">
+          <div id="nameField" class="field hidden"><label for="name">Your name</label><input id="name" name="name" placeholder="e.g. Alex Morgan" autocomplete="name"></div>
+          <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email"></div>
+          <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" placeholder="At least 6 characters" required minlength="6" autocomplete="current-password"></div>
+          <p id="authError" class="form-error" role="alert"></p>
+          <button class="btn btn-primary btn-wide" type="submit" id="authSubmit">Sign in <span>→</span></button>
+        </form>
+        <p class="auth-switch"><span id="switchText">New to Spendly?</span> <button id="switchMode" type="button">Create an account</button></p>
+        <p class="auth-privacy">Your personal expense data stays tied to your account.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">s</span> spendly</a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active"><span class="nav-icon">▦</span> Overview</button>
+      <div class="side-bottom">
+        <div class="help-card"><span class="help-spark">✦</span><b>Stay in control</b><p>Little check-ins make a big difference.</p></div>
+        <div class="profile-row"><div class="avatar" id="avatar">A</div><div class="profile-info"><b id="profileName">Account</b><small id="profileEmail">email</small></div><button id="logoutBtn" class="logout-btn" title="Log out" aria-label="Log out">↗</button></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div><span class="eyebrow">YOUR PERSONAL SPACE</span><h1>Overview</h1></div><div class="topbar-right"><span class="today" id="todayLabel"></span><button class="btn btn-primary" id="addExpenseTop">＋ Add expense</button></div></header>
+      <section class="welcome-row"><div><h2 id="welcomeTitle">Good morning!</h2><p>Here’s what’s happening with your spending.</p></div><span class="welcome-icon">✳</span></section>
+
+      <section class="stats-grid">
+        <article class="stat-card total-card"><div class="stat-top"><span>Total expenses</span><span class="stat-icon purple">↗</span></div><strong id="totalAmount">₹0.00</strong><small>All recorded expenses</small></article>
+        <article class="stat-card"><div class="stat-top"><span>This month</span><span class="stat-icon peach">◷</span></div><strong id="monthAmount">₹0.00</strong><small id="monthCaption">Current month spending</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Entries</span><span class="stat-icon mint">▤</span></div><strong id="expenseCount">0</strong><small>Expenses recorded</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel expenses-panel">
+          <div class="panel-heading"><div><span class="eyebrow">YOUR ACTIVITY</span><h3>Recent expenses</h3></div><button class="text-btn" id="addExpenseInline">＋ Add new</button></div>
+          <div class="table-wrap"><table><thead><tr><th>EXPENSE</th><th>DATE ADDED</th><th>AMOUNT</th><th></th></tr></thead><tbody id="expenseRows"><tr><td colspan="4" class="empty-cell">No expenses yet. Add your first one!</td></tr></tbody></table></div>
+        </article>
+        <article class="panel chart-panel"><div class="panel-heading"><div><span class="eyebrow">THE BIG PICTURE</span><h3>Where it goes</h3></div></div><div class="chart-wrap" id="chartWrap"><canvas id="expenseChart"></canvas><div id="chartEmpty" class="chart-empty">Your category breakdown<br>will appear here.</div></div><div id="chartLegend" class="chart-legend"></div></article>
+      </section>
+      <footer class="app-footer">Made for mindful spending <span>✦</span></footer>
+    </main>
+  </div>
+
+  <div id="expenseModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" data-close="true"></div>
+    <section class="modal-card">
+      <div class="modal-head"><div><span class="eyebrow">KEEP TRACK</span><h2 id="modalTitle">Add an expense</h2></div><button id="closeModal" class="close-btn" aria-label="Close">×</button></div>
+      <form id="expenseForm">
+        <div class="field"><label for="category">Category</label><select id="category" required><option value="">Choose a category</option><option>Food & Dining</option><option>Transport</option><option>Shopping</option><option>Bills & Utilities</option><option>Entertainment</option><option>Health</option><option>Education</option><option>Travel</option><option>Other</option></select></div>
+        <div class="field"><label for="amount">Amount (₹)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+        <div class="field"><label for="comments">Comments <span class="optional">(optional)</span></label><textarea id="comments" rows="3" maxlength="300" placeholder="Add a note about this expense..."></textarea></div>
+        <p id="expenseError" class="form-error" role="alert"></p>
+        <div class="modal-actions"><button type="button" class="btn btn-quiet" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary" id="saveExpense">Save expense <span>→</span></button></div>
+      </form>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

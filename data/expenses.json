@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ac386165-c0fc-4874-beff-c131e8a19219",
+    "userId": "992b10d2-d09f-4fa3-b4af-6e4ee1e72272",
+    "category": "Food & Dining",
+    "amount": 200,
+    "comments": "",
+    "createdAt": "2026-12-18T07:22:31.362Z",
+    "updatedAt": "2026-12-18T07:22:31.364Z"
+  },
+  {
+    "id": "eb7e46c3-433f-4d14-a090-28c8b2565f9b",
+    "userId": "992b10d2-d09f-4fa3-b4af-6e4ee1e72272",
+    "category": "Transport",
+    "amount": 100,
+    "comments": "",
+    "createdAt": "2026-12-18T07:22:48.153Z",
+    "updatedAt": "2026-12-18T07:22:48.154Z"
+  },
+  {
+    "id": "68a4fc85-cdc6-4eba-9600-b003bd552e4f",
+    "userId": "992b10d2-d09f-4fa3-b4af-6e4ee1e72272",
+    "category": "Entertainment",
+    "amount": 500,
+    "comments": "",
+    "createdAt": "2026-12-18T07:23:06.336Z",
+    "updatedAt": "2026-12-18T07:23:06.337Z"
+  },
+  {
+    "id": "34dfb31c-4930-47c9-bc62-43da7ae5064f",
+    "userId": "992b10d2-d09f-4fa3-b4af-6e4ee1e72272",
+    "category": "Health",
+    "amount": 1000,
+    "comments": "",
+    "createdAt": "2026-12-18T07:23:26.931Z",
+    "updatedAt": "2026-12-18T07:23:26.932Z"
+  },
+  {
+    "id": "ed481c83-d9d5-45df-bafe-a3dba981fdb3",
+    "userId": "992b10d2-d09f-4fa3-b4af-6e4ee1e72272",
+    "category": "Shopping",
+    "amount": 3000,
+    "comments": "",
+    "createdAt": "2026-12-18T07:24:58.659Z",
+    "updatedAt": "2026-12-18T07:24:58.660Z"
+  }
+]
